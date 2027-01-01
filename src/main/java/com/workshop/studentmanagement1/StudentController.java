@@ -18,9 +18,9 @@ import java.util.List;
 public class StudentController  {
     @Autowired
     private StudentService studentService;
-    @PostMapping("/add")
-    ResponseEntity<StudentResponseDTO> addStudent(@RequestBody StudentDTO studentDTO){
-        return new ResponseEntity<>(studentService.addStudent(studentDTO),HttpStatus.OK);
+    @PostMapping("/students")
+    ResponseEntity<StudentResponseDTO> addStudent(@Valid @RequestBody StudentDTO studentDTO){
+        return new ResponseEntity<>(studentService.addStudent(studentDTO),HttpStatus.CREATED);
     }
     @GetMapping("/students")
     public ResponseEntity<Page<StudentResponseDTO>> getAllStudents(Pageable pageable){
@@ -31,8 +31,9 @@ public class StudentController  {
         return new ResponseEntity<>(studentService.getById(id),HttpStatus.OK);
     }
     @DeleteMapping("/{id}")
-    public void deleteById(@PathVariable Integer id){
+    public ResponseEntity<Void> deleteById(@PathVariable Integer id){
         studentService.delete(id);
+        return ResponseEntity.noContent().build();
     }
     @PutMapping("/students/{id}")
     public ResponseEntity<StudentResponseDTO> update(@PathVariable Integer id,@Valid @RequestBody StudentDTO studentDTO){

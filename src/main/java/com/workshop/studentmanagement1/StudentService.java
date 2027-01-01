@@ -47,6 +47,12 @@ public class StudentService {
         Student existingStudent = studentRepository.findById(id)
                 .orElseThrow(() -> new StudentNotFoundException(
                         "Student with id " + id + " not found"));
+        // First check duplicate email
+        if (studentRepository.existsByEmailAndIdNot(
+                studentDTO.getEmail(), id)) {
+            throw new DuplicateEmailException(
+                    "Email already exists: " + studentDTO.getEmail());
+        }
         existingStudent.setName(studentDTO.getName());
         existingStudent.setEmail(studentDTO.getEmail());
         existingStudent.setAge(studentDTO.getAge());
